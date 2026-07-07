@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>com.kian.slanghelper</id>
+    <name>Slang Flutter Helper</name>
+    <vendor>Kian</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.yaml</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+            id="com.kian.slanghelper.settings"
+            displayName="Slang Flutter Helper"
+            instance="com.kian.slanghelper.settings.SlangHelperConfigurable"/>
+    </extensions>
+
+    <actions>
+        <group id="SlangHelper.Group" text="Slang" popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <action
+                id="SlangHelper.AddTranslation"
+                class="com.kian.slanghelper.actions.AddTranslationAction"
+                text="添加多语言（⌥ + 4）"
+                description="添加多语言（⌥ + 4）">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt 4"/>
+            </action>
+        </group>
+    </actions>
+</idea-plugin>
